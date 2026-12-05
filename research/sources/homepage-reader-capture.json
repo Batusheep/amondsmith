@@ -1,0 +1,34 @@
+{
+  "source": "official web reader open turn3view0",
+  "capture_scope": "Reader-rendered text output metadata and selected visible headings; not a full HTML or full-text export.",
+  "page_title": "Регистрация и сопровождение компаний за рубежом | релокация бизнеса",
+  "reader_line_count": 1213,
+  "visible_homepage_headings": [
+    "Международная юридическая группа Amond & Smith Ltd",
+    "Немного о нас"
+  ],
+  "visible_section_labels": [
+    "Новости и экспертные обзоры в нашем Telegram-канале",
+    "Есть вопросы? Свяжитесь с нами:",
+    "Ближайшие мероприятия",
+    "Актуальное",
+    "Полезные материалы"
+  ],
+  "visible_link_labels_resolved_by_click": [
+    "Услуги",
+    "Стоимость услуг",
+    "Часто задаваемые вопросы (FAQ)",
+    "Контакты",
+    "Публикации и мероприятия",
+    "Услуги в Объединённых Арабских Эмиратах",
+    "Услуги по регистрации компаний в ОАЭ",
+    "Услуги по открытию счетов в банках ОАЭ",
+    "Услуги для частных клиентов",
+    "Регистрация и сопровождение офшорных и других иностранных компаний и структур"
+  ],
+  "reader_chunks": [
+    "homepage-reader-chunk-350.json",
+    "homepage-reader-chunk-850.json"
+  ],
+  "completeness": "Raw outputs stored for two reader windows plus earlier selected visible labels; does not include full HTML/DOM."
+}

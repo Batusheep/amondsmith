@@ -1,0 +1,17 @@
+{
+  "source": "local Firefox saved page",
+  "saved_from_url": "https://amondsmith.com/",
+  "snapshot_file": "research\\sources\\homepage-firefox\\Регистрация и сопровождение компаний за рубежом _ релокация бизнеса.htm",
+  "html_bytes": 578809,
+  "html_sha256": "a2b7c1b323a39e84b33830017abd3b3c35d2d3a8db505150048727f20ea01af8",
+  "snapshot_checked_pages": 1,
+  "observed_target_pages": 225,
+  "outgoing_links": 965,
+  "navigation_items": 865,
+  "homepage_blocks": 125,
+  "image_references": 451,
+  "existing_local_resources": 56,
+  "missing_local_resources": 395,
+  "sitemap_status": "not obtained",
+  "interpage_crawl_status": "not obtained"
+}
