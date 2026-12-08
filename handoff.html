@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amond &amp; Smith — что было и что готово</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #261e1b;
+      --muted: #62534c;
+      --accent: #6b3540;
+      --paper: #f7f3ed;
+      --surface: #fffcf8;
+      --line: #dfd1c5;
+      font: 16px/1.53 Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    main { width: min(100% - 2.5rem, 1020px); margin-inline: auto; }
+    h1, h2, h3 { margin: 0; font: 400 1rem/1.08 Georgia, serif; }
+    h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); letter-spacing: -.05em; }
+    h2 { font-size: clamp(1.95rem, 4vw, 2.75rem); letter-spacing: -.032em; }
+    h3 { font-size: 1.53rem; letter-spacing: -.025em; }
+    p { margin-block: .62rem 0; }
+    a { color: var(--accent); text-underline-offset: .21em; }
+    :focus-visible { outline: 2px solid #8e4756; outline-offset: 3px; }
+    .start { padding-block: 3.5rem 2.65rem; border-bottom: 1px solid var(--line); }
+    .project { margin: 0 0 .65rem; color: var(--accent); font-weight: 700; }
+    .lead { max-width: 62ch; font-size: 1.09rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.1rem; margin-top: 1.25rem; }
+    .main-link { display: inline-flex; min-height: 47px; align-items: center; padding: .62rem .95rem; border-radius: 2px; background: var(--accent); color: white; font-weight: 700; text-decoration: none; }
+    .main-link:hover { background: #47242c; }
+    .jump { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; margin-top: 1.25rem; font-size: .923rem; }
+    .section { margin-block: 2.4rem; scroll-margin-top: 1rem; }
+    .section > h2 { margin-bottom: .95rem; }
+    .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .panel { padding: clamp(.95rem, 3vw, 1.55rem); border: 1px solid var(--line); background: var(--surface); }
+    .panel ul, .panel ol, .checks { margin: .65rem 0 0; padding-left: 1.25rem; }
+    .panel li + li, .checks li + li { margin-top: .5rem; }
+    .records { border-top: 1px solid var(--line); }
+    .record { display: grid; grid-template-columns: minmax(150px, .34fr) minmax(0, 1fr); gap: .45rem 1.4rem; align-items: baseline; padding-block: .95rem 1.1rem; border-bottom: 1px solid var(--line); }
+    .record p { margin: 0; }
+    .sources { display: flex; flex-wrap: wrap; gap: .28rem .85rem; margin-top: .38rem; font-size: .92rem; }
+    details { margin-top: .75rem; border: 1px solid var(--line); background: var(--surface); }
+    summary { padding: .85rem 1rem; cursor: pointer; color: var(--accent); font-weight: 700; }
+    details > div { padding: 0 1rem .9rem; }
+    .muted, .footer { color: var(--muted); }
+    .footer { margin-block: 2rem 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .875rem; }
+    code { overflow-wrap: anywhere; }
+    @media (max-width: 630px) {
+      main { width: min(100% - 2rem, 1020px); }
+      .start { padding-block: 2.25rem 1.6rem; }
+      .section { margin-block: 1.7rem; }
+      .columns, .record { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="start">
+      <p class="project">Amond &amp; Smith</p>
+      <h1>Что было и что готово</h1>
+      <p class="lead">К приёмке готов адаптивный концепт главной. На нём можно пройти весь путь от выбора услуги по задаче или стране до проверки демонстрационной заявки.</p>
+      <div class="actions">
+        <a class="main-link" href="index.html">Открыть концепт</a>
+        <a href="maps/proposed/menu-canvas.html">Открыть дерево меню</a>
+      </div>
+      <nav class="jump" aria-label="Содержание отчёта">
+        <a href="#start">Исходное состояние</a>
+        <a href="#results">Сделано</a>
+        <a href="#review">Что исправлено после проверки</a>
+        <a href="#try">Как посмотреть</a>
+        <a href="#open">Что осталось согласовать</a>
+      </nav>
+    </header>
+
+    <section class="section" id="start">
+      <h2>С чего началась работа</h2>
+      <div class="columns">
+        <div class="panel">
+          <h3>Уже лежало в репозитории</h3>
+          <ul>
+            <li>Короткое ТЗ «Редизайн главной стр», сохранённая главная с 87 ресурсами, аудит меню и карта наблюдаемых переходов.</li>
+            <li>Черновик меню на 225 адресов с главной. Два входа, «Услуги» и «Страны», уже были согласованы. Четыре ссылки оставались без решения.</li>
+            <li>Корневой <code>index.html</code> в исходном коммите <code>b9008d4</code> показывал название и надпись «Загрузка…».</li>
+          </ul>
+          <div class="sources">
+            <a href="BRIEF.md">Исходное ТЗ</a>
+            <a href="research/findings.md">Первый аудит</a>
+            <a href="decisions.md">Зафиксированные решения</a>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Предстояло сделать</h3>
+          <ol>
+            <li>Найти полный XML sitemap и проверить выборку внутренних страниц.</li>
+            <li>Пройти пять задач по дереву меню, уточнить распределение ссылок и подобрать механику для компьютера и телефона.</li>
+            <li>Решить, какие секции главной сохранить, сократить или перенести. Выбрать композицию, написать текст и собрать концепт для просмотра.</li>
+          </ol>
+          <div class="sources">
+            <a href="PRODUCT.md">Цель и ограничения</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <h2>Что сделано в рабочей копии</h2>
+      <div class="records">
+        <div class="record">
+          <h3>Публичные страницы</h3>
+          <div>
+            <p>Получил XML sitemap с 1 702 адресами. Проверил главную и 38 внутренних HTML-страниц. Общий реестр содержит 1 710 адресов из XML, HTML-карты и исходной главной.</p>
+            <div class="sources"><a href="research/site-verification.md">Отчёт по сайту</a><a href="research/inventory/public-pages.csv">Реестр адресов</a><a href="maps/current/index.html">Карта исходных переходов</a></div>
+          </div>
+        </div>
+        <div class="record">
+          <h3>Новое меню</h3>
+          <div>
+            <p>Проверил семь путей по пяти задачам. В дереве распределены 225 адресов исходной главной. Из них 206 получили прямой маршрут и 19 отнесены к каталогам и поиску. Английская версия, семинары, команда и презентация получили места в структуре.</p>
+            <div class="sources"><a href="maps/proposed/menu-canvas.html">Холст меню</a><a href="research/menu-validation.md">Сценарии и результаты</a><a href="maps/proposed/menu-coverage.csv">Покрытие 225 адресов</a></div>
+          </div>
+        </div>
+        <div class="record">
+          <h3>Главная</h3>
+          <div>
+            <p>Сравнил два порядка секций и поставил выбор услуги сразу после первого экрана. Собрал адаптивную страницу, написал текст с опорой на материалы компании и связал заявку с темой выбранной ветки.</p>
+            <div class="sources"><a href="index.html">Прототип</a><a href="concepts/homepage-outline.md">План секций</a><a href="concepts/homepage-copy.md">Тексты со ссылками на источники</a><a href="concepts/visual-direction.md">Визуальное направление</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="review">
+      <h2>Что исправил после повторной проверки</h2>
+      <div class="columns">
+        <div class="panel">
+          <h3>Дизайн и навигация</h3>
+          <ul>
+            <li>Сократил первый экран и отступ до выбора услуги. На телефоне вкладки «По задаче» и «По стране» видны раньше.</li>
+            <li>Убрал ложное выделение первой категории в мобильном списке. Теперь выбранная ветка подтверждается её заголовком.</li>
+            <li>Объединил карточки задач с выбором услуги, превратил карточки статей в список и заменил крупную цифру года ссылками на материалы о компании.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Тексты и структура</h3>
+          <ul>
+            <li>Заголовок «Юристы для бизнеса за рубежом» сразу говорит, кто помогает. Под ним перечислены конкретные услуги.</li>
+            <li>В секции о компании указаны год начала работы и состав команды. Рядом есть ссылки на команду, историю и награды.</li>
+            <li>Уточнил названия статей, расшифровал КИК в налоговой ветке и пояснил, какие поля формы обязательны.</li>
+          </ul>
+        </div>
+      </div>
+      <details>
+        <summary>Как проверял</summary>
+        <div>
+          <p>Провёл независимые разборы дизайна и редакторской части по Northscript из личной библиотеки. В браузере проверил ширины 320, 390, 768, 1024 и 1440 px, переход между уровнями меню, поиск страны по полному названию, перенос темы в форму и проверку полей.</p>
+          <p>Архитектурный кадр создан для концепта. Он задаёт тон первого экрана.</p>
+          <div class="sources"><a href="concepts/visual-direction.md">Визуальные решения и источник изображения</a><a href="concepts/homepage-copy.md">Финальная редакция</a></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="section" id="try">
+      <h2>Как посмотреть за три минуты</h2>
+      <ol class="checks">
+        <li><a href="index.html">Открой главную</a> и сузь окно до ширины телефона. Посмотри, как первый экран переходит к выбору услуги.</li>
+        <li>Найди регистрацию компании в ОАЭ через «По задаче» и через «По стране». Сравни, куда ведут две ссылки.</li>
+        <li>В ветке ОАЭ нажми «Обсудить эту задачу». В форме появится тема. Для проверки можно ввести <code>test@example.com</code>.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="open">
+      <h2>Что осталось согласовать</h2>
+      <div class="columns">
+        <div class="panel">
+          <h3>Перед показом клиенту</h3>
+          <p>Подтвердить приоритетные услуги и аудиторию, визуальное направление и обязательные материалы о компании. Исходное ТЗ оставляло формат результата открытым. Для приёмки выбран интерактивный HTML.</p>
+        </div>
+        <div class="panel">
+          <h3>Перед запуском</h3>
+          <p>Уточнить охват меню относительно полного sitemap, проверить PDF-презентацию и согласовать работу поиска и приём заявок. Поиск прототипа охватывает меню и выбранные материалы. Форма проверяет тестовые данные в браузере.</p>
+          <div class="sources"><a href="decisions.md#7-декабря-2026-концепт-для-просмотра">Журнал решений</a></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">Результат сохранён в рабочей копии <code>amondsmith-concept</code>, ветка <code>concept/homepage</code>. Исходный репозиторий и личная библиотека сохранены. Публикация в GitHub оставлена на этап после приёмки.</footer>
+  </main>
+</body>
+</html>
