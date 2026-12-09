@@ -9,9 +9,19 @@
   const backLabel = document.querySelector('#back-label');
   const rootButtons = [...document.querySelectorAll('[data-root]')];
   const sectionButtons = [...document.querySelectorAll('[data-menu-open]')];
-  const searchButton = document.querySelector('.header-search');
+  const searchButton = demo.querySelector('[data-root="search"]');
+  const mobileSearch = demo.querySelector('[data-menu-search]');
+  const contactWorld = document.getElementById('contact-world-art');
+  const mobileToggle = demo.querySelector('.header-toggle');
+  const languageSwitch = demo.querySelector('.prototype-language');
+  const mobileScroll = panel.querySelector('.menu-scroll');
+  const mobileBackground = mobileSearch
+    ? [document.querySelector('main'), document.querySelector('.skip-link')].filter(Boolean)
+    : [];
   const narrow = matchMedia('(max-width: 780px)');
   const site = 'https://amondsmith.com';
+  const locale = window.AmondLocale;
+  const translate = locale?.translate ?? (text => text);
   const homeTree = window.AMONDSMITH_MENU;
   const { titles, services, simple, extra, aliases, searchMaterials } = AmondMenuPrototype;
   const roots = ['services', 'countries', 'about', 'materials', 'contacts'];
@@ -33,14 +43,19 @@
   let opener = null;
   let countryQuery = '';
   let searchQuery = '';
+  let searchOrigin;
   let closeTimer;
+  let mobileCloseTimer;
   const pointerTolerance = 16;
   const closeDelay = 250;
 
   function node(tag, className = '', value = '') {
     const element = document.createElement(tag);
     if (className) element.className = className;
-    if (value) element.textContent = value;
+    if (value) {
+      const label = translate(value);
+      element.textContent = locale?.typeset(label) ?? label;
+    }
     return element;
   }
 
@@ -72,7 +87,13 @@
       const list = node('ul', 'target-links');
       for (const [title, url] of items) {
         const row = node('li');
-        row.append(link(title, url));
+        const destination = link(title, url);
+        if (mobileSearch && url.startsWith('/contacts/')) {
+          const city = new URL(url, site).searchParams.get('city');
+          if (city) destination.dataset.contactArt = city;
+          else if (contactWorld) destination.append(contactWorld.content.cloneNode(true));
+        }
+        row.append(destination);
         list.append(row);
       }
       group.append(list);
@@ -86,7 +107,7 @@
     if (page.label === country.label && new URL(page.url).pathname.startsWith('/banks/')) {
       return 'Регистрация компании';
     }
-    return page.label;
+    return window.AmondLocale?.countryRoute(page.label, country.label) ?? page.label;
   }
 
   function showCountry(country, target) {
@@ -104,7 +125,7 @@
     }
     const order = [...countryCategories.values(), 'Справочные материалы'];
     const groups = order.filter(name => buckets.has(name)).map(name => [name, buckets.get(name)]);
-    target.setAttribute('aria-label', 'Услуги · ' + country.label);
+    target.setAttribute('aria-label', translate('Услуги · ' + country.label));
     target.replaceChildren();
     if (narrow.matches) target.append(heading(country.label));
     if (overview) target.append(link('Все услуги в ОАЭ', overview.url, 'menu-jump country-overview'));
@@ -112,7 +133,7 @@
   }
 
   function showService(service, target) {
-    target.setAttribute('aria-label', service.title);
+    target.setAttribute('aria-label', translate(service.title));
     target.replaceChildren();
     if (narrow.matches || service.summary) target.append(heading(service.title, service.summary));
     target.append(showGroups(service.groups, narrow.matches ? 'h3' : 'h2'));
@@ -126,7 +147,7 @@
     const target = node('nav', 'target-pane simple-pane');
     target.tabIndex = -1;
     if (root === 'contacts') target.classList.add('contacts-pane');
-    target.setAttribute('aria-label', titles[root]);
+    target.setAttribute('aria-label', translate(titles[root]));
     target.append(showGroups(simple[root]));
     return target;
   }
@@ -178,7 +199,7 @@
     const field = node('input', 'menu-field');
     field.type = 'search';
     field.id = 'country-lookup';
-    field.placeholder = 'Например, Кипр';
+    field.placeholder = translate('Например, Кипр');
     field.autocomplete = 'off';
     field.value = countryQuery;
     const listArea = node('div', 'country-options');
@@ -187,12 +208,14 @@
       const query = normalized(countryQuery);
       listArea.replaceChildren();
       if (query) {
-        const matches = countries.filter(country => normalized(country.label + ' ' + countryAliases(country.label)).includes(query));
+        const matches = countries.filter(country => normalized([country.label, translate(country.label), countryAliases(country.label)].join(' ')).includes(query));
         listArea.append(matches.length ? branchList(matches, 'countries', listArea, target) : node('p', 'no-results', 'Страна не найдена. Попробуйте другое написание.'));
         return;
       }
       listArea.append(node('p', 'rail-label', 'Быстрый доступ'), branchList(recommended.map(label => countries.find(country => country.label === label)), 'countries', listArea, target));
-      listArea.append(node('p', 'rail-label', 'Остальные страны по алфавиту'), branchList(countries.filter(country => !recommended.includes(country.label)), 'countries', listArea, target));
+      const remaining = countries.filter(country => !recommended.includes(country.label));
+      if (locale?.english) remaining.sort((a, b) => translate(a.label).localeCompare(translate(b.label), 'en'));
+      listArea.append(node('p', 'rail-label', 'Остальные страны по алфавиту'), branchList(remaining, 'countries', listArea, target));
     }
 
     field.addEventListener('input', () => {
@@ -219,7 +242,7 @@
     target.id = 'branch-destinations';
     target.tabIndex = -1;
     rail.tabIndex = -1;
-    rail.setAttribute('aria-label', titles[root]);
+    rail.setAttribute('aria-label', translate(titles[root]));
     if (narrow.matches && detail) {
       layout.append(target);
       displayBranch(root, target);
@@ -236,7 +259,7 @@
     return layout;
   }
 
-  const commonWords = new Set(['в', 'по', 'на', 'и', 'для', 'о', 'во', 'об', 'с', 'к', 'ли', 'как']);
+  const commonWords = new Set(['в', 'по', 'на', 'и', 'для', 'о', 'во', 'об', 'с', 'к', 'ли', 'как', 'a', 'an', 'the', 'in', 'of', 'and', 'to', 'for']);
   const keyWords = [
     [/^(счет|расчет)/, 'счет'], [/^откры/, 'откры'], [/^зарегистр|^регистрац/, 'регистрац'],
     [/^отчет/, 'отчет'], [/^дуба|^эмират|^uae|^dubai/, 'оаэ'],
@@ -276,7 +299,7 @@
         const taskTerms = new URL(page.url).pathname.startsWith('/banks/') ? 'регистрация открыть компанию' : '';
         let label = countryPageLabel(page, country);
         if (label === 'Регистрация компании') label = country.label + ' — регистрация компании';
-        add(label, page.url, 'Страны · ' + country.label, [countryTerms, taskTerms, page.service_group].join(' '), 3);
+        add(label, page.url, 'Страны · ' + country.label, [countryTerms, taskTerms, page.service_group, page.label].join(' '), 3);
       }
     }
     homeTree.top_level.find(root => root.id === 'services').children.forEach(group => {
@@ -286,10 +309,14 @@
     homeTree.catalog_items.forEach(page => add(page.label, page.url, 'Материалы', page.original_labels.join(' '), 2));
     homeTree.utilities.children.forEach(page => add(page.label, page.url, 'Справка', '', 3));
     for (const [path, title, group] of window.AMOND_PUBLIC_MAP.rows) add(title, path, group);
-    return [...entries.values()].map(entry => ({ ...entry, words: new Set(terms(entry.keywords)), titleWords: new Set(terms(entry.label)) }));
+    return [...entries.values()].map(entry => {
+      const label = translate(entry.label);
+      const context = translate(entry.context);
+      return { ...entry, label, context, words: new Set(terms([entry.keywords, label, context].join(' '))), titleWords: new Set(terms(label)) };
+    });
   }
 
-  const searchable = searchIndex();
+  let searchable = searchIndex();
 
   function containsTerm(words, term) {
     if (words.has(term)) return true;
@@ -303,9 +330,9 @@
     const field = node('input', 'menu-field search-field');
     field.type = 'search';
     field.id = 'menu-lookup';
-    field.setAttribute('aria-label', 'Услуга, страна или материал');
+    field.setAttribute('aria-label', translate('Услуга, страна или материал'));
     field.autocomplete = 'off';
-    field.placeholder = 'Услуга, страна или материал';
+    field.placeholder = translate('Услуга, страна или материал');
     field.value = searchQuery;
     const body = node('div', 'search-body');
     const status = node('p', 'search-status');
@@ -322,7 +349,7 @@
     });
     for (const example of ['Счёт в ОАЭ', 'КИК', 'Отчётность на Кипре']) {
       examples.append(button(example, 'search-chip', () => {
-        field.value = example;
+        field.value = translate(example);
         field.focus();
         updateResults();
       }));
@@ -343,8 +370,8 @@
       if (!query) return;
       const matches = queryTerms.length ? searchable.filter(entry => queryTerms.every(term => containsTerm(entry.words, term))) : [];
       const score = entry => 3 * entry.priority + 6 * queryTerms.filter(term => containsTerm(entry.titleWords, term)).length;
-      matches.sort((a, b) => score(b) - score(a) || a.label.localeCompare(b.label, 'ru'));
-      status.textContent = matches.length ? 'Найдено: ' + matches.length : 'Совпадений нет. Попробуйте другой запрос или поиск по всему сайту.';
+      matches.sort((a, b) => score(b) - score(a) || a.label.localeCompare(b.label, locale?.english ? 'en' : 'ru'));
+      status.textContent = matches.length ? (locale?.english ? 'Results: ' : 'Найдено: ') + matches.length : translate('Совпадений нет. Попробуйте другой запрос или поиск по всему сайту.');
       for (const result of matches.slice(0, limit)) {
         const item = node('li');
         const route = link(result.label, result.url, 'search-result');
@@ -368,19 +395,28 @@
   function mainPane() {
     const nav = node('nav', 'mobile-root');
     nav.tabIndex = -1;
-    nav.setAttribute('aria-label', 'Разделы сайта');
+    nav.setAttribute('aria-label', translate('Разделы сайта'));
     const list = node('ul', 'branch-list');
     for (const root of roots) {
       const row = node('li');
       row.append(button(root === 'countries' ? 'Страны' : titles[root], 'branch-choice', () => open(root, opener)));
       list.append(row);
     }
+    if (usesMobileMenu()) {
+      for (const destination of panel.querySelectorAll('.study-utilities a')) {
+        const row = node('li');
+        const route = destination.cloneNode(true);
+        route.classList.add('branch-choice');
+        row.append(route);
+        list.append(row);
+      }
+    }
     nav.append(list);
     return nav;
   }
 
   function focusPanelStart() {
-    content.querySelector('[tabindex="-1"], #menu-lookup')?.focus({ preventScroll: !narrow.matches });
+    content.querySelector('[tabindex="-1"], #menu-lookup')?.focus({ preventScroll: !narrow.matches || usesMobileMenu() });
   }
 
   function open(root, trigger) {
@@ -393,10 +429,34 @@
   }
 
   function close(restoreFocus = true) {
+    if (restoreFocus && section && usesMobileMenu() && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (mobileCloseTimer !== undefined) return;
+      panel.dataset.closing = '';
+      delete demo.dataset.headerOpen;
+      panel.inert = true;
+      mobileSearch.inert = true;
+      languageSwitch.inert = true;
+      mobileToggle.focus({ preventScroll: true });
+      mobileCloseTimer = setTimeout(() => finishClose(true), 310);
+      return;
+    }
+    finishClose(restoreFocus);
+  }
+
+  function finishClose(restoreFocus) {
+    clearTimeout(mobileCloseTimer);
+    mobileCloseTimer = undefined;
+    delete panel.dataset.closing;
+    panel.inert = false;
+    if (mobileSearch) {
+      mobileSearch.inert = false;
+      languageSwitch.inert = false;
+    }
     cancelDelayedClose();
     section = null;
     countryQuery = '';
     searchQuery = '';
+    searchOrigin = undefined;
     render();
     if (!restoreFocus) return;
     const fallback = narrow.matches ? demo.querySelector('.header-toggle') : closed?.querySelector('button') ?? searchButton;
@@ -408,13 +468,17 @@
     return section === 'search' || (section === 'countries' && countryQuery.length > 0);
   }
 
+  function usesMobileMenu() {
+    return Boolean(mobileSearch && narrow.matches);
+  }
+
   function cancelDelayedClose() {
     clearTimeout(closeTimer);
     closeTimer = undefined;
   }
 
   function scheduleClose(event) {
-    if (event.pointerType !== 'mouse' || !section || isSearchActive() || closeTimer !== undefined) return;
+    if (event.pointerType !== 'mouse' || !section || usesMobileMenu() || isSearchActive() || closeTimer !== undefined) return;
     closeTimer = setTimeout(() => {
       close(panel.contains(document.activeElement));
     }, closeDelay);
@@ -423,15 +487,21 @@
   function updateControls() {
     const searching = isSearchActive();
     if (searching) cancelDelayedClose();
-    back.hidden = !section || !narrow.matches || section === 'main' || (searching && !detail);
-    backLabel.textContent = detail ? (section === 'countries' ? 'Все страны' : 'Все практики') : 'Главное меню';
+    const fullscreen = usesMobileMenu();
+    back.hidden = !section || !narrow.matches || section === 'main' || (!fullscreen && searching && !detail);
+    backLabel.textContent = translate(fullscreen ? 'Назад' : detail ? (section === 'countries' ? 'Все страны' : 'Все практики') : 'Главное меню');
     const closeLabel = section === 'countries' ? 'Закрыть поиск по странам' : 'Закрыть поиск';
-    searchButton.setAttribute('aria-label', searching ? closeLabel : 'Поиск');
+    searchButton.setAttribute('aria-label', translate(searching ? closeLabel : 'Поиск'));
+    mobileSearch?.setAttribute('aria-expanded', String(section === 'search'));
+    if (mobileSearch) {
+      mobileSearch.setAttribute('aria-label', translate('Поиск'));
+      mobileToggle.setAttribute('aria-label', translate(fullscreen && section ? 'Закрыть меню' : 'Меню'));
+    }
     for (const control of rootButtons) {
-      control.disabled = searching && control !== searchButton;
+      control.disabled = searching && control !== searchButton && !(fullscreen && control === mobileToggle);
       const active = control.dataset.root === section ||
         (control === searchButton && searching) ||
-        (narrow.matches && section && control.classList.contains('header-toggle') && section !== 'search');
+        (narrow.matches && section && control === mobileToggle && (fullscreen || section !== 'search'));
       control.setAttribute('aria-expanded', String(Boolean(active)));
     }
     for (const control of sectionButtons) {
@@ -439,8 +509,24 @@
     }
   }
 
-  function render() {
+  function render(resetScroll = true) {
     panel.hidden = !section;
+    if (mobileSearch) {
+      const modal = Boolean(section && usesMobileMenu());
+      document.body.classList.toggle('mobile-menu-open', modal);
+      demo.toggleAttribute('data-header-open', modal && mobileCloseTimer === undefined);
+      for (const element of mobileBackground) element.inert = modal;
+      if (modal) {
+        demo.setAttribute('role', 'dialog');
+        demo.setAttribute('aria-modal', 'true');
+        demo.setAttribute('aria-label', translate('Меню сайта'));
+        if (resetScroll) mobileScroll.scrollTop = 0;
+      } else {
+        demo.removeAttribute('role');
+        demo.removeAttribute('aria-modal');
+        demo.removeAttribute('aria-label');
+      }
+    }
     if (closed) closed.hidden = Boolean(section);
     content.dataset.section = section || '';
     updateControls();
@@ -464,7 +550,21 @@
     });
   }
   demo.addEventListener('click', event => {
-    if (section && event.target.closest('.demo-brand, .header-cta')) close(false);
+    if (!section) return;
+    if (event.target.closest('.demo-brand')) close(usesMobileMenu());
+    else if (event.target.closest('.header-cta')) close(false);
+  });
+
+  document.addEventListener('amond-language-change', () => {
+    cancelDelayedClose();
+    searchable = searchIndex();
+    const activeField = document.activeElement?.matches('#menu-lookup, #country-lookup')
+      ? document.activeElement.id
+      : null;
+    const scrollTop = mobileScroll?.scrollTop;
+    render(false);
+    if (scrollTop) mobileScroll.scrollTop = scrollTop;
+    if (activeField) document.getElementById(activeField)?.focus({ preventScroll: true });
   });
 
   function isNear(element, event) {
@@ -482,7 +582,16 @@
   document.addEventListener('pointerdown', event => {
     if (section && !demo.contains(event.target)) close(false);
   });
-  back.addEventListener('click', () => {
+  function stepBack() {
+    if (usesMobileMenu() && section === 'search') {
+      section = searchOrigin?.section || 'main';
+      detail = searchOrigin?.detail || false;
+      searchOrigin = undefined;
+      searchQuery = '';
+      render();
+      focusPanelStart();
+      return;
+    }
     if (detail) {
       detail = false;
       render();
@@ -490,16 +599,47 @@
       if (choice) choice.focus();
       else focusPanelStart();
     } else {
+      if (usesMobileMenu() && section === 'countries') countryQuery = '';
       open('main', opener);
     }
-  });
+  }
+  back.addEventListener('click', stepBack);
+  if (mobileSearch) {
+    for (const control of panel.querySelectorAll('[data-menu-close]')) {
+      control.addEventListener('click', () => close());
+    }
+    mobileSearch.addEventListener('click', () => {
+      if (section === 'search') {
+        focusPanelStart();
+        return;
+      }
+      searchOrigin = { section, detail };
+      open('search', opener);
+    });
+  }
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && section) {
       event.preventDefault();
-      if (!isSearchActive()) close();
+      if (usesMobileMenu() || !isSearchActive()) close();
+    }
+    if (event.key === 'Tab' && section && usesMobileMenu()) {
+      if (mobileCloseTimer !== undefined) {
+        event.preventDefault();
+        return;
+      }
+      const controls = [...demo.querySelectorAll('button:enabled, a[href], input:enabled')]
+        .filter(control => control.getClientRects().length && getComputedStyle(control).visibility === 'visible');
+      const first = controls[0];
+      const last = controls.at(-1);
+      const end = event.shiftKey ? first : last;
+      if (document.activeElement === end) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
     }
   });
   narrow.addEventListener('change', () => {
+    if (mobileCloseTimer !== undefined) finishClose(true);
     const hadPanelFocus = panel.contains(document.activeElement);
     if (section === 'main' && !narrow.matches) section = 'services';
     render();

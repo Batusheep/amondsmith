@@ -10,8 +10,10 @@
   <link rel="stylesheet" href="assets/prototype.css?v=4">
   <link rel="stylesheet" href="assets/menu-prototype.css?v=6">
   <link rel="stylesheet" href="assets/design.css?v=3">
-  <link rel="stylesheet" href="assets/hero-review.css?v=3">
-  <script defer src="assets/hero-review.js?v=2"></script>
+  <link rel="stylesheet" href="assets/hero-review.css?v=7">
+  <script defer src="assets/hero-review.js?v=6"></script>
+  <script defer src="assets/hero-ribbon-mesh.js"></script>
+  <script defer src="assets/hero-ribbon.js?v=4"></script>
   <script defer src="assets/menu-data.js"></script>
   <script defer src="assets/concept.js?v=3"></script>
   <script defer src="assets/public-map-data.js"></script>
@@ -64,12 +66,13 @@
         <p class="hero-brand">Amond<span> &amp; </span>Smith</p>
         <div class="hero-sculpture" aria-hidden="true">
           <img class="hero-sculpture-image" src="assets/hero-sculpture.png" alt="" fetchpriority="high">
+          <canvas class="hero-sculpture-canvas" hidden></canvas>
         </div>
         <div class="hero-copy">
           <h1 id="hero-title"><span>Юридическое сопровождение</span> <span>бизнеса <em>за рубежом</em></span></h1>
           <p class="prototype-lead">Помогаем открыть компанию и наладить её работу в ОАЭ, на Кипре, в Гонконге и других странах. Юристы, налоговые и банковские специалисты работают в одной команде.</p>
           <div class="actions">
-            <a class="button button-primary" href="https://amondsmith.com/services/">Выбрать услугу <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="https://amondsmith.com/services/">Выбрать услугу</a>
           </div>
         </div>
         <div class="hero-proof" role="region" aria-label="Amond &amp; Smith в фактах">
@@ -90,9 +93,10 @@
           </div>
         </div>
         <aside class="hero-context" aria-labelledby="hero-context-title">
-          <span class="hero-context-mark" aria-hidden="true"></span>
-          <p id="hero-context-title" class="hero-context-title">Поможем подготовиться к регистрации или заявке в банк</p>
-          <p>Подберём форму компании, уточним, какие сведения нужны банку, и поможем собрать документы для подачи.</p>
+          <div class="hero-context-copy">
+            <p id="hero-context-title" class="hero-context-title">Поможем подготовиться к регистрации или заявке в банк</p>
+            <p>Подберём форму компании, уточним, какие сведения нужны банку, и поможем собрать документы для подачи.</p>
+          </div>
         </aside>
       </div>
     </section>
