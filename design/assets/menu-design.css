@@ -145,14 +145,14 @@
 }
 .menu-composition .prototype-language a:not([aria-current]):hover { background: var(--theme-selection); color: var(--accent); }
 
-.menu-composition :is(.menu-live .menu-secondary, .theme-toggle.menu-secondary) {
+.menu-composition :is(.menu-live .menu-secondary, .theme-toggle.menu-secondary, .menu-help.menu-secondary) {
   border: 1px solid var(--theme-edge);
   border-radius: 999px;
   background: linear-gradient(175deg, #fff 20%, var(--theme-glass));
   box-shadow: inset 0 1px 2px #fff, inset 0 -2px 4px color-mix(in srgb, var(--theme-accent-text) 8%, transparent), 0 3px 8px color-mix(in srgb, var(--theme-shadow) 8%, transparent);
   transition: background-color .18s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease;
 }
-.menu-composition :is(.menu-live .menu-secondary, .theme-toggle.menu-secondary):is(:hover, :focus-visible, [aria-expanded="true"]) {
+.menu-composition :is(.menu-live .menu-secondary, .theme-toggle.menu-secondary, .menu-help.menu-secondary):is(:hover, :focus-visible, [aria-expanded="true"]) {
   border-color: var(--theme-edge-hover);
   background: var(--theme-wash);
   box-shadow: inset 0 1px 2px #fff, inset 0 -2px 5px color-mix(in srgb, var(--theme-accent-text) 11%, transparent), 0 4px 10px color-mix(in srgb, var(--theme-shadow) 10%, transparent);
@@ -229,12 +229,14 @@
 .menu-composition .branch-choice {
   min-height: 44px;
   padding-inline-start: .72rem;
+  padding-inline-end: 2rem;
   border-radius: 8px;
   font-size: .91rem;
   font-weight: 550;
   transition: background-color .16s ease, color .16s ease, border-color .16s ease;
 }
 .menu-composition .branch-choice:enabled:hover { background: var(--theme-selection); color: var(--accent); }
+.menu-composition .branch-choice::after { right: 1.05rem; }
 .menu-composition .branch-choice::after,
 .menu-composition .destination::after {
   opacity: .46;
@@ -248,7 +250,7 @@
   border-color: var(--theme-edge);
   background: #fff;
   color: var(--accent);
-  box-shadow: inset 2px 0 var(--menu-accent);
+  box-shadow: none;
 }
 .menu-composition .menu-panel .rail-label { margin-top: .8rem; font-weight: 570; }
 .menu-composition .menu-field {

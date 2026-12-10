@@ -46,6 +46,28 @@
   let searchOrigin;
   let closeTimer;
   let mobileCloseTimer;
+  let tourSnapshot;
+  document.addEventListener('amond-menu-tour', event => {
+    const state = event.detail;
+    cancelDelayedClose();
+    if (state.end) {
+      demo.removeAttribute('data-tour');
+      if (!tourSnapshot) return;
+      ({ section, detail, countryQuery, searchQuery } = tourSnapshot);
+      Object.assign(selected, tourSnapshot.selected);
+      tourSnapshot = undefined;
+      render();
+      return;
+    }
+    if (!tourSnapshot) tourSnapshot = { section, detail, countryQuery, searchQuery, selected: { ...selected } };
+    demo.setAttribute('data-tour', '');
+    section = state.root;
+    detail = Boolean(state.detail);
+    countryQuery = state.countryQuery || '';
+    searchQuery = state.query || '';
+    if (state.branch) selected[state.root] = state.branch;
+    render();
+  });
   const pointerTolerance = 16;
   const closeDelay = 250;
 
@@ -478,6 +500,7 @@
   }
 
   function scheduleClose(event) {
+    if (tourSnapshot) return;
     if (event.pointerType !== 'mouse' || !section || usesMobileMenu() || isSearchActive() || closeTimer !== undefined) return;
     closeTimer = setTimeout(() => {
       close(panel.contains(document.activeElement));
@@ -574,12 +597,14 @@
   }
 
   document.addEventListener('pointermove', event => {
+    if (tourSnapshot) return;
     if (event.pointerType !== 'mouse' || !section || isSearchActive()) return;
     if (demo.contains(event.target) || isNear(demo, event) || isNear(panel, event)) cancelDelayedClose();
     else scheduleClose(event);
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', scheduleClose);
   document.addEventListener('pointerdown', event => {
+    if (tourSnapshot) return;
     if (section && !demo.contains(event.target)) close(false);
   });
   function stepBack() {
@@ -618,6 +643,7 @@
     });
   }
   document.addEventListener('keydown', event => {
+    if (tourSnapshot) return;
     if (event.key === 'Escape' && section) {
       event.preventDefault();
       if (usesMobileMenu() || !isSearchActive()) close();
