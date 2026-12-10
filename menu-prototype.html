@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прототип меню — Amond &amp; Smith</title>
+  <link rel="icon" href="assets/amond-smith-logo.png">
+  <link rel="stylesheet" href="assets/menu-prototype.css?v=6">
+  <script defer src="maps/proposed/menu-data.js"></script>
+  <script defer src="maps/current/public-map-data.js"></script>
+  <script defer src="assets/menu-prototype-data.js"></script>
+  <script defer src="assets/menu-prototype.js?v=9"></script>
+</head>
+<body class="menu-study">
+  <header class="study-heading study-shell">
+    <div>
+      <h1>Прототип меню Amond &amp; Smith</h1>
+      <p>Услугу можно найти по задаче, по стране или через поиск.</p>
+    </div>
+    <a class="study-link" href="maps/current/public-map.html">Карта действующего сайта <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="study-shell">
+    <div class="menu-demo" id="menu-demo">
+      <header class="demo-header">
+        <a class="demo-brand" href="https://amondsmith.com/" aria-label="Amond &amp; Smith, действующий сайт">Amond &amp; Smith</a>
+        <nav class="demo-nav" aria-label="Основные разделы">
+          <button type="button" data-root="services" aria-controls="menu-panel" aria-expanded="false">Услуги</button>
+          <button type="button" data-root="countries" aria-controls="menu-panel" aria-expanded="false">Страны</button>
+          <button type="button" data-root="about" aria-controls="menu-panel" aria-expanded="false">О компании</button>
+          <button type="button" data-root="materials" aria-controls="menu-panel" aria-expanded="false">Материалы</button>
+          <button type="button" data-root="contacts" aria-controls="menu-panel" aria-expanded="false">Контакты</button>
+        </nav>
+        <div class="demo-actions">
+          <button type="button" class="header-search" data-root="search" aria-controls="menu-panel" aria-expanded="false" aria-label="Поиск">
+            <span class="search-symbol" aria-hidden="true"></span><span class="search-label">Поиск</span>
+            <span class="search-close" aria-hidden="true">×</span>
+          </button>
+          <button type="button" class="header-toggle" data-root="main" aria-controls="menu-panel" aria-expanded="false">Меню</button>
+        </div>
+      </header>
+      <div id="menu-panel" class="menu-panel" hidden>
+        <button class="panel-back" id="menu-back" type="button" hidden><span aria-hidden="true">←</span> <span id="back-label">Назад</span></button>
+        <div id="menu-content"></div>
+        <nav class="study-utilities" aria-label="Справочные разделы">
+          <a href="https://amondsmith.com/services/">Стоимость услуг</a>
+          <a href="https://amondsmith.com/faq/">Частые вопросы</a>
+          <a href="https://amondsmith.com/sitemap/">Карта Amond &amp; Smith</a>
+          <a href="https://amondsmith.com/english/" lang="en">English</a>
+        </nav>
+      </div>
+      <div id="menu-closed" class="menu-closed" hidden>
+        <button type="button" class="study-button" data-root="main" aria-controls="menu-panel" aria-expanded="false">Открыть меню</button>
+      </div>
+      <noscript><p class="noscript-note">Для просмотра интерактивного меню включите JavaScript. <a href="https://amondsmith.com/sitemap/">Официальная карта сайта</a></p></noscript>
+    </div>
+  </main>
+</body>
+</html>

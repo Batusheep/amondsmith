@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карта действующего сайта — Amond &amp; Smith</title>
+  <link rel="stylesheet" href="../../assets/menu-prototype.css">
+  <link rel="stylesheet" href="public-map.css">
+  <script defer src="public-map-data.js"></script>
+  <script defer src="public-map.js"></script>
+</head>
+<body>
+  <header class="study-heading study-shell">
+    <div>
+      <h1>Карта действующего сайта</h1>
+      <p>Публичные адреса Amond &amp; Smith, сгруппированные для сверки меню.</p>
+    </div>
+    <a class="study-link" href="../../menu-prototype.html">← К прототипу меню</a>
+  </header>
+  <main class="study-shell">
+    <div class="map-box">
+      <p class="map-summary" id="map-summary"></p>
+      <p class="map-note">XML показывает опубликованные адреса. HTML-карта и меню главной показывают, какие из них вынесены в навигацию.</p>
+      <div class="map-filters">
+        <label><span>Поиск по названию или адресу</span><input id="map-query" type="search" placeholder="Например, отчётность или /banks/" autocomplete="off"></label>
+        <label><span>Группа</span><select id="map-group"><option value="">Все группы</option></select></label>
+        <label><span>Источник</span><select id="map-source"><option value="">Все источники</option><option value="4">Меню главной</option><option value="2">HTML-карта</option><option value="1">XML-карты</option><option value="xml-only">Только XML</option></select></label>
+      </div>
+      <p id="map-count" class="map-count" role="status"></p>
+      <ul class="map-results" id="map-results"></ul>
+      <button class="study-button" id="map-more" type="button" hidden>Показать ещё</button>
+      <noscript><p>Для фильтров включите JavaScript или откройте <a href="../../research/inventory/public-pages.csv">реестр адресов</a>.</p></noscript>
+    </div>
+    <nav class="study-utilities" aria-label="Источники карты">
+      <a href="https://amondsmith.com/sitemap/">Официальная HTML-карта</a>
+      <a href="https://amondsmith.com/sitemap.xml">Официальный XML-индекс</a>
+      <a href="../../research/inventory/public-pages.csv">Реестр CSV</a>
+      <a href="index.html">Связи на сохранённой главной</a>
+      <a href="../../research/menu-validation.md">Сверка и решения</a>
+    </nav>
+  </main>
+</body>
+</html>

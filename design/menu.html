@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amond &amp; Smith — юридическое сопровождение бизнеса за рубежом</title>
+  <meta name="description" content="Юридическое сопровождение бизнеса за рубежом. Практики и услуги Amond &amp; Smith, страны и консультация.">
+  <link rel="icon" type="image/png" href="assets/amond-smith-logo.png">
+  <link rel="stylesheet" href="assets/concept.css">
+  <link rel="stylesheet" href="assets/prototype.css?v=4">
+  <link rel="stylesheet" href="assets/menu-prototype.css?v=6">
+  <link rel="stylesheet" href="assets/design.css?v=3">
+  <link rel="stylesheet" href="assets/accent-theme.css?v=6">
+  <link rel="stylesheet" href="assets/hero-review.css?v=8">
+  <link rel="stylesheet" href="assets/menu-design.css?v=18">
+  <link rel="stylesheet" href="assets/glass-concept.css?v=4">
+  <link rel="stylesheet" href="assets/menu-note.css?v=3">
+  <script defer src="assets/menu-note.js?v=2"></script>
+  <script>
+    function conceptFromUrl() {
+      const style = new URLSearchParams(location.search).get("style");
+      if (location.protocol !== "file:") return style;
+      return new URLSearchParams(location.hash.slice(1)).get("style") ?? style;
+    }
+    document.documentElement.dataset.concept = conceptFromUrl() || "minimal";
+  </script>
+  <script defer src="assets/menu-language.js?v=7"></script>
+  <script defer src="assets/accent-theme.js?v=5"></script>
+  <script defer src="assets/hero-review.js?v=8"></script>
+  <script defer src="assets/hero-ribbon-mesh.js"></script>
+  <script defer src="assets/hero-ribbon.js?v=7"></script>
+  <script defer src="assets/menu-data.js"></script>
+  <script defer src="assets/concept.js?v=3"></script>
+  <script defer src="assets/public-map-data.js"></script>
+  <script defer src="assets/menu-prototype-data.js"></script>
+  <script defer src="assets/menu-prototype.js?v=17"></script>
+</head>
+<body class="prototype design-site menu-composition">
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="menu-demo menu-live" id="menu-demo">
+    <div class="shell demo-header">
+      <a class="demo-brand" href="#top" aria-label="Amond &amp; Smith — главная">
+        <span class="demo-brand-mark">
+          <img src="assets/amond-smith-wordmark.svg?v=2" width="211" height="36" alt="">
+          <svg class="demo-brand-orbit" aria-hidden="true" width="211" height="36" viewBox="0 0 211 36">
+            <path d="M29.1 11.6c4.2.3 5.2 3.2 1.8 6.9-4.1 4.5-13.6 9.6-20.8 11.1-6.1 1.3-9.2-.4-7.5-3.8 1.1-2.2 3.8-4.7 7.3-6.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="demo-brand-name"><img src="assets/amond-smith-wordmark.svg?v=2" width="211" height="36" alt=""></span>
+      </a>
+      <nav class="demo-nav" aria-label="Основные разделы">
+        <button type="button" data-root="services" aria-controls="menu-panel" aria-expanded="false">Услуги</button>
+        <button type="button" data-root="countries" aria-controls="menu-panel" aria-expanded="false">Страны</button>
+        <button type="button" data-root="about" aria-controls="menu-panel" aria-expanded="false">О компании</button>
+        <button type="button" data-root="materials" aria-controls="menu-panel" aria-expanded="false">Материалы</button>
+        <button type="button" data-root="contacts" aria-controls="menu-panel" aria-expanded="false">Контакты</button>
+      </nav>
+      <div class="demo-actions">
+        <nav class="prototype-language" aria-label="Язык сайта">
+          <a href="?" data-language="ru" aria-current="true" hreflang="ru" lang="ru" aria-label="Русский">RU</a>
+          <a href="?lang=en" data-language="en" hreflang="en" lang="en" aria-label="English">EN</a>
+        </nav>
+        <button type="button" class="header-search menu-secondary" data-menu-search aria-controls="menu-content" aria-expanded="false" aria-label="Поиск">
+          <span class="search-symbol" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="header-toggle" data-root="main" aria-controls="menu-panel" aria-expanded="false" aria-label="Меню">
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+        <a class="button button-outline header-cta menu-secondary" href="../prototype.html#contact">Обсудить задачу</a>
+        <button type="button" class="header-search menu-secondary" data-root="search" aria-controls="menu-panel" aria-expanded="false" aria-label="Поиск">
+          <span class="search-symbol" aria-hidden="true"></span>
+          <span class="search-close" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div id="menu-panel" class="menu-panel" hidden>
+      <div class="menu-panel-head">
+        <button class="panel-back" id="menu-back" type="button" hidden><span class="back-chevron" aria-hidden="true"></span><span id="back-label">Назад</span></button>
+      </div>
+      <div class="menu-scroll">
+        <div id="menu-content"></div>
+      </div>
+      <nav class="study-utilities" aria-label="Справочные разделы">
+        <a href="https://amondsmith.com/services/">Стоимость услуг</a>
+        <a href="https://amondsmith.com/faq/">Частые вопросы</a>
+        <a href="https://amondsmith.com/sitemap/">Карта Amond &amp; Smith</a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <a class="button button-outline header-cta menu-secondary" href="../prototype.html#contact">Обсудить задачу</a>
+        <button type="button" class="mobile-menu-dismiss" data-menu-close>Закрыть меню</button>
+      </div>
+    </div>
+  </header>
+
+  <template id="contact-world-art">
+    <svg class="contact-world" aria-hidden="true" viewBox="0 0 120 62" fill="currentColor">
+      <path d="m3 14 7-5 10 1 7-4 14 2 6 6-7 3-4 7-8 3-3 5 5 5 5 1-1 3-7-3-7-12-5-2-4-7-6 2z"/>
+      <path d="m33 37 8-2 6 5 8 3-3 8-7 5-3 5-4-5 1-8-5-5z"/>
+      <path d="m45 7 11-5 8 4-6 8-8-1z"/>
+      <path d="m57 21 5-6 7 1 2-6 14 3 6-5 13 3 11 1 4 5-7 4-4 7-7 3-3 7-5-2-6-9-5 1-6-6-5 1-5 4-7-2z"/>
+      <path d="m59 28 11-2 8 6-3 8-6 10-5-3-2-9-6-5z"/>
+      <path d="m95 41 6 2 7-2 8 4 2 3-9-1-5 1zm8 10 8-3 6 4-1 7-7 1-8-4z"/>
+    </svg>
+  </template>
+
+  <main id="main">
+    <section class="prototype-hero hero-review" id="top" aria-labelledby="hero-title">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>Юридическое сопровождение</span> <span>бизнеса <em>за рубежом</em></span></h1>
+          <p class="prototype-lead">Помогаем открыть компанию и наладить её работу в ОАЭ, на Кипре, в Гонконге и других странах. Юристы, налоговые и банковские специалисты работают в одной команде.</p>
+          <div class="actions">
+            <a class="button button-primary" href="https://amondsmith.com/services/">Выбрать услугу</a>
+          </div>
+        </div>
+        <div class="hero-sculpture" aria-hidden="true">
+          <img class="hero-sculpture-image" src="assets/hero-sculpture.png" alt="" fetchpriority="high">
+          <canvas class="hero-sculpture-canvas" hidden></canvas>
+        </div>
+        <aside class="hero-context" aria-labelledby="hero-context-title">
+          <div class="hero-context-copy">
+            <p id="hero-context-title" class="hero-context-title">Поможем подготовиться к регистрации или заявке в банк</p>
+            <p>Подберём форму компании, уточним, какие сведения нужны банку, и поможем собрать документы для подачи.</p>
+          </div>
+        </aside>
+        <div class="hero-proof" role="region" aria-label="Amond &amp; Smith в фактах">
+          <ul class="hero-proof-slides" id="hero-proof-slides" aria-live="off">
+            <li><strong>С 2002 года</strong><p>Помогаем компаниям работать за рубежом.</p></li>
+            <li hidden><strong>Сотни компаний</strong><p>На сопровождении в десятках юрисдикций.</p></li>
+            <li hidden><strong>Десятки экспертов</strong><p>Юристы, налоговые и банковские специалисты, бухгалтеры.</p></li>
+            <li hidden><strong>Сотни партнёров</strong><p>Банки, аудиторы и юридические фирмы по всему миру.</p></li>
+            <li hidden><strong>Forbes Club</strong><p>В числе ведущих фирм по работе с иностранными банками.</p></li>
+            <li hidden><strong>Право-300</strong><p>II группа в налоговом консультировании и спорах.</p></li>
+            <li hidden><strong>Коммерсантъ</strong><p>I группа федерального рейтинга по частному капиталу.</p></li>
+          </ul>
+          <div class="hero-proof-controls" hidden>
+            <div class="hero-proof-steps" role="group" aria-label="Выбрать факт"></div>
+            <button type="button" class="hero-proof-toggle" aria-label="Приостановить анимацию" aria-controls="hero-proof-slides">
+              <span aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="prototype-controls" role="group" aria-label="Справка и оформление прототипа">
+          <button type="button" class="menu-help menu-secondary" aria-label="Как пользоваться меню" title="Как пользоваться меню" aria-haspopup="dialog" aria-controls="menu-tour">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8a3.5 3.5 0 0 1 7 .3c0 2.7-3.5 2.7-3.5 5.2"/><circle cx="12" cy="17.5" r=".75" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <div class="theme-picker" hidden>
+          <button type="button" class="theme-toggle menu-secondary" aria-label="Оформление" aria-controls="theme-options" aria-expanded="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 3h4l.6 2.4 1.6.9 2.3-.7 2 3.4-1.7 1.8v1.9l1.7 1.8-2 3.4-2.3-.7-1.6.9-.6 2.4h-4l-.6-2.4-1.6-.9-2.3.7-2-3.4 1.7-1.8v-1.9L3.5 9l2-3.4 2.3.7 1.6-.9z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+          <div class="theme-options" id="theme-options" inert>
+            <div class="theme-swatches theme-orbit" role="group" aria-label="Цветовые варианты"></div>
+            <div class="theme-styles theme-orbit" role="group" aria-label="Варианты дизайна и прототип">
+              <template class="theme-arc-template">
+                <svg class="theme-arc" aria-hidden="true" fill="none" stroke-linecap="round">
+                  <path class="theme-arc-edge"/>
+                  <path class="theme-arc-fill"/>
+                </svg>
+              </template>
+              <button type="button" class="theme-option theme-style" data-style="minimal" aria-label="Минимализм" title="Минимализм" aria-pressed="false">
+                <svg class="theme-style-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <rect x="3.5" y="5" width="17" height="14" rx="2.5"/>
+                  <path d="M7.5 10h8m-8 4h5"/>
+                </svg>
+              </button>
+              <button type="button" class="theme-option theme-style" data-style="glass" aria-label="Стекло" title="Стекло" aria-pressed="false">
+                <svg class="theme-style-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3.5" y="3.5" width="12" height="12" rx="3.5" opacity=".55"/>
+                  <rect x="8.5" y="8.5" width="12" height="12" rx="3.5" fill="currentColor" fill-opacity=".12"/>
+                  <path d="M12 12.5c0-.55.45-1 1-1h4" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <a class="theme-option theme-style" href="../prototype-wireframe.html" aria-label="Прототип" title="Прототип">
+                <svg class="theme-style-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke-dasharray="2.6 2.2"/>
+                  <path d="M7.5 9h9m-9 4h3m3 0h3m-9 3h3m3 0h3"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="prototype-section prototype-tint" id="practices" aria-labelledby="practices-title" hidden>
+      <div class="shell split-layout">
+        <div class="section-intro practice-intro">
+          <h2 id="practices-title">Сопровождаем зарубежную компанию под ключ</h2>
+          <p>Поможем с регистрацией, расчётами и отчётностью. Можно обратиться и за отдельной услугой, например за проверкой договора.</p>
+          <button type="button" class="button prototype-secondary" data-menu-open="services" aria-controls="menu-panel">Все услуги <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="practice-list">
+          <a class="prototype-card" id="practice-company" href="https://amondsmith.com/registration-and-support-of-offshore/" aria-labelledby="practice-company-title">
+            <h3 id="practice-company-title">Регистрация и сопровождение компаний</h3>
+            <p>Сравниваем варианты регистрации, готовим учредительные документы и сопровождаем перевод компании в другую юрисдикцию.</p>
+          </a>
+          <a class="prototype-card" id="practice-banking" href="https://amondsmith.com/uslugi-po-otkrytiyu-schetov/" aria-labelledby="practice-banking-title">
+            <h3 id="practice-banking-title">Банки и платёжные системы</h3>
+            <p>Ищем банк или платёжную систему с учётом того, из каких стран поступают деньги и куда их нужно отправлять. Помогаем собрать документы для заявки.</p>
+          </a>
+          <a class="prototype-card" id="practice-tax" href="https://amondsmith.com/uslugi-v-sfere-rossijskogo-i-mezhdunarodnogo-nalog/" aria-labelledby="practice-tax-title">
+            <h3 id="practice-tax-title">Налоги, КИК и валютный контроль</h3>
+            <p>Помогаем владельцам контролируемых иностранных компаний (КИК) готовить уведомления и рассчитывать прибыль для декларирования. Консультируем по валютному контролю.</p>
+          </a>
+          <a class="prototype-card" id="practice-accounting" href="https://amondsmith.com/services-for-the-preparation-of-financial-statements-of-foreign-companies/" aria-labelledby="practice-accounting-title">
+            <h3 id="practice-accounting-title">Отчётность и аудит</h3>
+            <p>Ведём бухгалтерский учёт, готовим финансовую отчётность, в том числе по международным стандартам (МСФО), и сопровождаем аудит.</p>
+          </a>
+          <a class="prototype-card" id="practice-relocation" href="https://amondsmith.com/pages/relokatsiya-biznesa-v-oae/" aria-labelledby="practice-relocation-title">
+            <h3 id="practice-relocation-title">Переезд бизнеса в ОАЭ</h3>
+            <p>Помогаем подготовить документы для переезда компании и оформить визы или вид на жительство.</p>
+          </a>
+          <a class="prototype-card" id="practice-legal" href="https://amondsmith.com/uslugi-po-zarubezhnomu-korporativnomu-pravu/" aria-labelledby="practice-legal-title">
+            <h3 id="practice-legal-title">Юридическое сопровождение</h3>
+            <p>Проверяем и готовим договоры, сопровождаем корпоративные сделки, помогаем защитить права на товарные знаки и разработки.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="prototype-section" id="jurisdictions" aria-labelledby="jurisdictions-title" hidden>
+      <div class="shell">
+        <div class="prototype-heading with-action country-heading">
+          <div class="section-intro">
+            <h2 id="jurisdictions-title">Помогаем вести бизнес в&nbsp;ОАЭ, на&nbsp;Кипре и&nbsp;в&nbsp;Гонконге</h2>
+            <p>В Дубае и Никосии можно обратиться в наши офисы. Помогаем с регистрацией, расчётами и отчётностью и в других юрисдикциях, в том числе в Гонконге.</p>
+          </div>
+          <button type="button" class="button prototype-secondary" data-menu-open="countries" aria-controls="menu-panel">Все страны <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="country-cards">
+          <a class="prototype-card country-card" href="https://amondsmith.com/banks/registratsiya-kompanii-v-oae/" aria-labelledby="country-uae-title">
+            <span class="country-note">Офис в Дубае</span>
+            <h3 id="country-uae-title">ОАЭ</h3>
+            <p>Выбор между свободной зоной и регистрацией вне её, лицензия и документы для банковского счёта.</p>
+          </a>
+          <a class="prototype-card country-card" href="https://amondsmith.com/banks/cyprus/" aria-labelledby="country-cyprus-title">
+            <span class="country-note">Офис в Никосии</span>
+            <h3 id="country-cyprus-title">Кипр</h3>
+            <p>Регистрация компании, организация местного офиса, бухгалтерский учёт и отчётность.</p>
+          </a>
+          <a class="prototype-card country-card" href="https://amondsmith.com/banks/hongkong/" aria-labelledby="country-hong-kong-title">
+            <span class="country-note">Регистрация и сопровождение</span>
+            <h3 id="country-hong-kong-title">Гонконг</h3>
+            <p>Регистрация компании, корпоративный секретарь, банковские счета и платёжные системы.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="prototype-section prototype-tint" id="contact" aria-labelledby="contact-title" hidden>
+      <div class="shell split-layout">
+        <div class="contact-intro">
+          <div class="contact-person">
+            <img src="assets/mikhail-zimyanin.jpg" alt="" width="64" height="64" loading="lazy">
+            <div><strong>Михаил Зимянин</strong><span>Управляющий партнёр и соучредитель</span></div>
+          </div>
+          <h2 id="contact-title" tabindex="-1">Разберём вашу задачу и предложим следующий&nbsp;шаг</h2>
+          <p>Напишем в мессенджере или позвоним в рабочее время, чтобы уточнить детали и подобрать специалиста по вашему вопросу.</p>
+          <address>
+            <span>Время работы: пн–пт, 10:00–19:00 МСК</span>
+            <a class="text-link" href="tel:+74954191623">+7 (495) 419-16-23</a>
+            <a class="text-link" href="mailto:moscow@amondsmith.com">moscow@amondsmith.com</a>
+          </address>
+        </div>
+        <form class="contact-form" id="demo-form" method="dialog" autocomplete="off">
+          <div class="selected-topic" id="contact-topic" hidden>
+            <p><strong>Тема</strong> <span id="contact-topic-label"></span></p>
+            <button type="button" class="text-link back-button" id="clear-contact-topic">Убрать тему</button>
+          </div>
+          <fieldset>
+            <legend>Как с вами связаться</legend>
+            <div class="contact-channels">
+              <label class="radio-label"><input type="radio" name="channel" value="message" checked> Написать</label>
+              <label class="radio-label"><input type="radio" name="channel" value="phone"> Позвонить</label>
+            </div>
+          </fieldset>
+          <label class="field-label" for="contact-name">Имя</label>
+          <input class="field" id="contact-name" name="name" type="text" autocomplete="given-name" required pattern=".*\S.*" maxlength="80" aria-describedby="name-error">
+          <p class="field-error" id="name-error" role="alert"></p>
+          <label class="field-label" for="contact-value" id="contact-label">Телефон</label>
+          <input class="field" id="contact-value" name="phone" type="tel" autocomplete="tel" placeholder="+7 000 000-00-00" required maxlength="30" aria-describedby="contact-error">
+          <p class="field-error" id="contact-error" role="alert"></p>
+          <label class="field-label" for="contact-task">Ваш вопрос <span class="optional">необязательно</span></label>
+          <textarea class="field" id="contact-task" rows="3" maxlength="700" placeholder="Например, нужно открыть компанию в ОАЭ"></textarea>
+          <div class="form-consent">
+            <input id="contact-consent" type="checkbox">
+            <p>
+              <label for="contact-consent">Согласен на обработку персональных данных.</label>
+              <a class="text-link" href="https://amondsmith.com/pages/politika-konfidentsialnosti/">Политика конфиденциальности</a>
+            </p>
+          </div>
+          <button type="submit" class="button button-primary">Оставить заявку <span aria-hidden="true">↗</span></button>
+          <p class="form-status" role="status" id="form-status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" hidden>
+    <div class="shell footer-main">
+      <a class="prototype-wordmark" href="#top" aria-label="Amond &amp; Smith — главная">Amond &amp; Smith</a>
+      <nav class="footer-nav" aria-label="Дополнительная навигация">
+        <a href="https://amondsmith.com/services/">Стоимость услуг</a>
+        <a href="https://amondsmith.com/contacts/">Контакты</a>
+      </nav>
+      <nav class="footer-nav" aria-label="Сведения о сайте">
+        <a href="https://amondsmith.com/pages/politika-konfidentsialnosti/">Политика конфиденциальности</a>
+        <a href="https://amondsmith.com/sitemap/">Карта сайта</a>
+        <a href="https://amondsmith.com/english/" lang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="menu-tour" id="menu-tour" aria-labelledby="tour-title" aria-describedby="tour-copy" lang="ru">
+    <div class="tour-shade tour-shade-top"></div><div class="tour-shade tour-shade-left"></div>
+    <div class="tour-shade tour-shade-right"></div><div class="tour-shade tour-shade-bottom"></div>
+    <div class="tour-spot" aria-hidden="true"></div>
+    <section class="tour-card">
+      <div class="tour-meta"><span id="tour-progress"></span><button type="button" class="tour-close" aria-label="Завершить справку">×</button></div>
+      <h2 id="tour-title"></h2><p id="tour-copy"></p>
+      <div class="tour-actions"><button type="button" class="tour-back">Назад</button><button type="button" class="tour-next">Далее</button></div>
+    </section>
+  </dialog>
+</body>
+</html>

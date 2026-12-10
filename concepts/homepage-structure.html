@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Структура главной — Amond &amp; Smith</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.5 system-ui, sans-serif;
+      color: #242525;
+      background: #f2f3f4;
+    }
+    *, *::before { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 2rem, 43rem); margin: clamp(2rem, 7vw, 4.5rem) auto; }
+    h1 { margin: 0 0 1.4rem; font-size: clamp(1.7rem, 5vw, 2.45rem); line-height: 1.12; }
+    .prototype-link { display: inline-block; margin: 0 0 1.2rem; color: #28495d; text-underline-offset: .2em; }
+    .frame { border: 1px solid #cfd3d6; border-radius: .4rem; background: #fff; }
+    .shared { margin: 0; padding: .8rem 1rem; background: #e8eaec; font-weight: 650; }
+    .shared:first-child { border-radius: .35rem .35rem 0 0; border-bottom: 1px solid #cfd3d6; }
+    .shared:last-child { border-radius: 0 0 .35rem .35rem; border-top: 1px solid #cfd3d6; }
+    ol { margin: 0; padding: 0 1rem 0 3rem; }
+    li { padding: .85rem 0 .85rem .25rem; }
+    li + li { border-top: 1px solid #e3e5e7; }
+    li::marker { color: #595f65; font-variant-numeric: tabular-nums; }
+    @media print {
+      :root { background: white; }
+      main { width: 100%; margin: 0; }
+      li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Структура главной Amond &amp; Smith</h1>
+    <a class="prototype-link" href="../prototype.html">Открыть новый прототип</a>
+    <div class="frame">
+      <p class="shared">Шапка и меню</p>
+      <ol>
+        <li>Первый экран — юридическое сопровождение за рубежом</li>
+        <li>Что проверить до первого платежа за рубежом</li>
+        <li>С какими задачами к нам обращаются</li>
+        <li>Практики и услуги</li>
+        <li>Страны и юрисдикции</li>
+        <li>Мини-оффер — для первого обращения достаточно кратко описать задачу</li>
+        <li>Компания и команда</li>
+        <li>Рейтинги и награды</li>
+        <li>Публикации и мероприятия</li>
+        <li>Частые вопросы и стоимость услуг</li>
+        <li>Заявка на консультацию и контакты</li>
+      </ol>
+      <p class="shared">Подвал</p>
+    </div>
+  </main>
+</body>
+</html>
