@@ -177,7 +177,7 @@ h3 { font-size: clamp(1.48rem, 2.3vw, 2.2rem); line-height: 1.12; letter-spacing
 .hero-image, .hero-image::after { position: absolute; inset: 0; }
 .hero-image {
   z-index: -1;
-  background: url("financial-district.jpg") center 48% / cover no-repeat;
+  background: url("../../assets/financial-district.jpg") center 48% / cover no-repeat;
 }
 .hero-image::after {
   background:
